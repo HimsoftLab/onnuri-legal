@@ -47,6 +47,9 @@ p { margin: 0; max-width: 34em; }
 .stall .words { padding: 40px 0 56px; }
 .stall p { font-size: 1.12rem; font-weight: 500; margin-top: 24px; }
 .stall .name { display: flex; align-items: center; gap: 12px; margin: 0 0 28px; font-weight: 700; font-size: 1.12rem; }
+.stall .get { display: inline-block; padding: 14px 28px; border-radius: 12px; background: #fff; color: var(--on-orange); font-weight: 700; text-decoration: none; }
+.stall .get:hover { background: var(--peach); }
+.stall .later { margin-top: 14px; font-size: 1rem; }
 /* 화면 그림은 구역 아래로 잘려 나가 이어지는 목록으로 보인다. */
 .stall .shot { align-self: end; width: min(340px, 100%); justify-self: center; height: 560px; border-radius: 34px 34px 0 0; overflow: hidden; margin-top: 40px; background: #f4f5f6; }
 
