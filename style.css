@@ -1,0 +1,89 @@
+/* 색은 앱의 lib/theme.dart 와 같다. */
+:root {
+  color-scheme: light dark;
+  --orange: #ff5500;
+  --peach: #ffbe9c;
+  --on-orange: #2a0e00;
+  --bg: #f4f5f6;
+  --surface: #ffffff;
+  --ink: #17191c;
+  --soft: #54585e;
+  --line: #d9dbde;
+  --link: #bf4000;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0e100f;
+    --surface: #1a1d1c;
+    --ink: #eceeed;
+    --soft: #a9afad;
+    --line: #343937;
+    --link: #ff8a4d;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.7 "Pretendard Variable", Pretendard, -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif;
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+img { display: block; max-width: 100%; height: auto; }
+a { color: var(--link); text-underline-offset: 3px; }
+a:focus-visible { outline: 3px solid currentColor; outline-offset: 3px; border-radius: 2px; }
+h1, h2 { text-wrap: balance; line-height: 1.22; letter-spacing: -0.02em; margin: 0; }
+h2 { font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.4rem); }
+p { margin: 0; max-width: 34em; }
+.wrap { width: min(1080px, 100% - 40px); margin-inline: auto; }
+
+/* 앱 아이콘의 시장 차양. 페이지 맨 위에 걸어 그 아래를 가게 자리로 만든다. */
+.awning { display: block; width: 100%; height: 104px; }
+
+.stall { background: var(--orange); color: var(--on-orange); overflow: hidden; }
+.stall .wrap { display: grid; grid-template-columns: 1.15fr 1fr; gap: 48px; align-items: center; }
+.stall h1 { color: #fff; font-size: clamp(2.3rem, 1.3rem + 4.2vw, 4.2rem); font-weight: 800; }
+.stall .words { padding: 40px 0 56px; }
+.stall p { font-size: 1.12rem; font-weight: 500; margin-top: 24px; }
+.stall .name { display: flex; align-items: center; gap: 12px; margin: 0 0 28px; font-weight: 700; font-size: 1.12rem; }
+/* 화면 그림은 구역 아래로 잘려 나가 이어지는 목록으로 보인다. */
+.stall .shot { align-self: end; width: min(340px, 100%); justify-self: center; height: 560px; border-radius: 34px 34px 0 0; overflow: hidden; margin-top: 40px; background: #f4f5f6; }
+
+.map { padding: 96px 0 88px; }
+.map .wrap { display: grid; grid-template-columns: 1.3fr 1fr; gap: 56px; align-items: center; }
+.map img { border-radius: 6px; }
+.map p { margin-top: 18px; color: var(--soft); }
+
+.store { background: var(--surface); padding: 88px 0; }
+.store .wrap { display: grid; grid-template-columns: 1fr 320px; gap: 72px; align-items: center; }
+.store img { border-radius: 28px; border: 1px solid var(--line); }
+dl { margin: 32px 0 0; }
+dl div { display: grid; grid-template-columns: 9em 1fr; gap: 16px; padding: 14px 0; border-top: 1px solid var(--line); }
+dt { font-weight: 700; }
+dd { margin: 0; color: var(--soft); }
+
+.honest { padding: 80px 0 72px; }
+.honest .text { display: grid; gap: 18px; margin-top: 24px; }
+footer { border-top: 1px solid var(--line); padding: 28px 0 48px; color: var(--soft); font-size: 0.95rem; }
+footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 28px; }
+
+@media (max-width: 760px) {
+  .awning { margin-top: -36px; }
+  .stall .wrap, .map .wrap, .store .wrap { grid-template-columns: 1fr; gap: 32px; }
+  .stall .words { padding: 28px 0 0; }
+  .stall .shot { height: 460px; margin-top: 0; }
+  .map { padding: 64px 0; }
+  .store { padding: 64px 0; }
+  .store img { width: min(320px, 100%); margin-inline: auto; }
+  dl div { grid-template-columns: 1fr; gap: 2px; }
+}
+
+/* 개인정보처리방침 */
+.policy { width: min(720px, 100% - 40px); margin: 0 auto; padding: 40px 0 72px; }
+.policy h1 { font-size: 1.9rem; margin: 28px 0 6px; }
+.policy h2 { font-size: 1.2rem; margin: 40px 0 10px; letter-spacing: 0; }
+.policy p + p, .policy ul, .policy ul + p { margin-top: 10px; }
+.policy ul { padding-left: 20px; margin-bottom: 0; }
+.policy li + li { margin-top: 6px; }
+.policy .when { color: var(--soft); }
