@@ -1,0 +1,72 @@
+/* 시장별 페이지. 색과 글자는 style.css 를 따른다. */
+.gate { background: var(--orange); color: var(--on-orange); }
+.gate .awning { display: block; width: 100%; height: 52px; margin: 0; }
+.gate .wrap { padding: 20px 0 40px; }
+.gate nav { font-weight: 600; }
+.gate nav a { color: inherit; display: inline-block; padding: 8px 0; }
+.gate h1 { color: #fff; font-size: clamp(1.9rem, 1.3rem + 2.8vw, 3.2rem); font-weight: 800; margin-top: 14px; }
+.gate h1 + p { font-size: 1.12rem; font-weight: 500; margin-top: 14px; }
+
+.market { display: grid; grid-template-columns: 1fr 320px; gap: 56px; align-items: start; padding: 40px 0 56px; }
+.market aside { order: 2; }
+.facts { margin: 0; }
+.facts div { grid-template-columns: 1fr; gap: 0; padding: 12px 0; }
+.facts div:first-child { border-top: 0; padding-top: 0; }
+.facts dt { font-weight: 400; font-size: 0.95rem; color: var(--soft); }
+.facts dd { font-weight: 700; color: var(--ink); }
+.facts small { display: block; font-size: 0.95rem; font-weight: 400; color: var(--soft); }
+.as-of { margin-top: 8px; font-size: 0.95rem; color: var(--soft); }
+
+/* 시장 식당의 벽에 붙은 차림표. */
+.board { background: var(--peach); color: var(--on-orange); padding: 24px 28px 22px; margin-bottom: 48px; }
+.board h2 { font-size: 1.12rem; letter-spacing: 0; }
+.board ul { list-style: none; margin: 10px 0 14px; padding: 0; }
+.board li { display: flex; align-items: baseline; gap: 12px; font-size: clamp(1.3rem, 1.1rem + 1vw, 1.75rem); font-weight: 800; line-height: 1.6; }
+.board .dots { flex: 1; min-width: 20px; border-bottom: 3px dotted currentColor; opacity: 0.35; }
+.board .price { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.board p { font-size: 0.95rem; }
+
+.list h2, .near h2, .rest h2 { font-size: 1.6rem; }
+.list h2 + p, .rest h2 + p { color: var(--soft); margin-top: 6px; }
+.list h3 { font-size: 1.12rem; margin: 36px 0 4px; }
+.list h3 span, .rest li span { font-weight: 400; color: var(--soft); }
+.stores { list-style: none; margin: 0; padding: 0; }
+.stores li { display: grid; grid-template-columns: minmax(9em, 1fr) 2fr; gap: 0 20px; padding: 12px 0; border-top: 1px solid var(--line); }
+.stores a { font-weight: 700; color: var(--ink); text-decoration-color: var(--line); text-decoration-thickness: 2px; }
+.stores a:hover { text-decoration-color: currentColor; }
+.stores .what { grid-column: 2; }
+.stores .spot { grid-column: 2; color: var(--soft); font-size: 0.95rem; }
+
+.app { background: var(--surface); padding: 32px; }
+.app p { margin: 10px 0 20px; color: var(--soft); }
+.app .get { display: inline-block; padding: 14px 28px; border-radius: 12px; background: var(--orange); color: var(--on-orange); font-weight: 700; text-decoration: none; }
+.near, .rest { padding: 48px 0; }
+.near ul { list-style: none; margin: 14px 0 0; padding: 0; }
+.near li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 20px; padding: 13px 0; border-top: 1px solid var(--line); }
+.near li a { font-weight: 700; }
+.near li span { color: var(--soft); }
+.near p { margin-top: 14px; }
+.near.big li a { font-size: 1.12rem; }
+.near.area { padding-bottom: 0; }
+.near.area + .app { margin-top: 56px; margin-bottom: 56px; }
+@media (min-width: 761px) { .near.area ul { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 40px; } }
+.rest { padding-top: 48px; }
+.rest ul { columns: 2; column-gap: 40px; margin: 16px 0 0; padding: 0; list-style: none; }
+.rest li { padding: 4px 0; break-inside: avoid; }
+footer .wrap { display: block; }
+footer p + p { margin-top: 10px; }
+footer p:last-child a { margin-right: 20px; }
+
+@media (max-width: 760px) {
+  .gate .awning { margin-top: 0; }
+  .market { grid-template-columns: 1fr; gap: 32px; padding-top: 28px; }
+  .market aside { order: 0; }
+  .facts div { grid-template-columns: 6.5em 1fr; gap: 12px; padding: 10px 0; }
+  .facts dt { white-space: nowrap; }
+  .board { margin-inline: -20px; padding-inline: 20px; }
+  .stores li { grid-template-columns: 1fr; }
+  .stores .what, .stores .spot { grid-column: 1; }
+  .stores a { padding: 4px 0; justify-self: start; }
+  .app { margin-inline: -20px; padding-inline: 20px; }
+  .rest ul { columns: 1; }
+}
