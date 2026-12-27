@@ -27,7 +27,7 @@
 .board p { font-size: 0.95rem; }
 
 .list h2, .near h2, .rest h2 { font-size: 1.6rem; }
-.list h2 + p, .rest h2 + p { color: var(--soft); margin-top: 6px; }
+.list h2 ~ p, .rest h2 + p { color: var(--soft); margin-top: 6px; }
 .list h3 { font-size: 1.12rem; margin: 36px 0 4px; }
 .list h3 span, .rest li span { font-weight: 400; color: var(--soft); }
 .stores { list-style: none; margin: 0; padding: 0; }
@@ -36,8 +36,9 @@
 .stores a:hover { text-decoration-color: currentColor; }
 .stores .what { grid-column: 2; }
 .stores .spot { grid-column: 2; color: var(--soft); font-size: 0.95rem; }
-.stores .local { grid-area: 1 / 3; place-self: start end; }
-.local { display: inline-block; padding: 3px 8px; border: 1px solid var(--line); border-radius: 6px; font-size: 0.85rem; font-weight: 700; line-height: 1.3; color: var(--soft); white-space: nowrap; }
+.stores .local, .stores .closed { grid-area: 1 / 3; place-self: start end; }
+.local, .closed { display: inline-block; padding: 3px 8px; border: 1px solid var(--line); border-radius: 6px; font-size: 0.85rem; font-weight: 700; line-height: 1.3; color: var(--soft); white-space: nowrap; }
+.closed { border-color: currentColor; color: var(--ink); }
 
 .versus { margin-bottom: 48px; }
 .versus h2 { font-size: 1.6rem; }
@@ -78,7 +79,7 @@ footer p:last-child a { margin-right: 20px; }
   .board { margin-inline: -20px; padding-inline: 20px; }
   .stores li { grid-template-columns: 1fr auto; }
   .stores .what, .stores .spot { grid-column: 1 / -1; }
-  .stores .local { grid-area: 1 / 2; margin-top: 4px; }
+  .stores .local, .stores .closed { grid-area: 1 / 2; margin-top: 4px; }
   .stores a { padding: 4px 0; justify-self: start; }
   .app { margin-inline: -20px; padding-inline: 20px; }
   .rest ul { columns: 1; }
