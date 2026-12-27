@@ -31,11 +31,23 @@
 .list h3 { font-size: 1.12rem; margin: 36px 0 4px; }
 .list h3 span, .rest li span { font-weight: 400; color: var(--soft); }
 .stores { list-style: none; margin: 0; padding: 0; }
-.stores li { display: grid; grid-template-columns: minmax(9em, 1fr) 2fr; gap: 0 20px; padding: 12px 0; border-top: 1px solid var(--line); }
+.stores li { display: grid; grid-template-columns: minmax(9em, 1fr) 2fr 5em; gap: 0 20px; padding: 12px 0; border-top: 1px solid var(--line); }
 .stores a { font-weight: 700; color: var(--ink); text-decoration-color: var(--line); text-decoration-thickness: 2px; }
 .stores a:hover { text-decoration-color: currentColor; }
 .stores .what { grid-column: 2; }
 .stores .spot { grid-column: 2; color: var(--soft); font-size: 0.95rem; }
+.stores .local { grid-area: 1 / 3; place-self: start end; }
+.local { display: inline-block; padding: 3px 8px; border: 1px solid var(--line); border-radius: 6px; font-size: 0.85rem; font-weight: 700; line-height: 1.3; color: var(--soft); white-space: nowrap; }
+
+.versus { margin-bottom: 48px; }
+.versus h2 { font-size: 1.6rem; }
+.versus h2 + p { color: var(--soft); margin-top: 6px; }
+.versus table { width: 100%; border-collapse: collapse; margin-top: 16px; }
+.versus th, .versus td { padding: 14px 0; border-top: 1px solid var(--line); vertical-align: top; }
+.versus th { text-align: left; font-weight: 400; }
+.versus th b { display: block; font-size: 1.12rem; color: var(--ink); }
+.versus th span { font-size: 0.95rem; color: var(--soft); }
+.versus td { padding-left: 16px; text-align: right; font-size: 1.5rem; font-weight: 800; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .app { background: var(--surface); padding: 32px; }
 .app p { margin: 10px 0 20px; color: var(--soft); }
@@ -64,8 +76,9 @@ footer p:last-child a { margin-right: 20px; }
   .facts div { grid-template-columns: 6.5em 1fr; gap: 12px; padding: 10px 0; }
   .facts dt { white-space: nowrap; }
   .board { margin-inline: -20px; padding-inline: 20px; }
-  .stores li { grid-template-columns: 1fr; }
-  .stores .what, .stores .spot { grid-column: 1; }
+  .stores li { grid-template-columns: 1fr auto; }
+  .stores .what, .stores .spot { grid-column: 1 / -1; }
+  .stores .local { grid-area: 1 / 2; margin-top: 4px; }
   .stores a { padding: 4px 0; justify-self: start; }
   .app { margin-inline: -20px; padding-inline: 20px; }
   .rest ul { columns: 1; }
