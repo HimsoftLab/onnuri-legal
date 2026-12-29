@@ -12,21 +12,26 @@
 .gate .aside { margin-top: 6px; }
 .gate .aside a { display: inline-block; color: inherit; font-weight: 600; }
 
-.market { display: grid; grid-template-columns: 1fr 320px; gap: 56px; align-items: start; padding: 40px 0 56px; }
-.market aside { order: 2; }
+/* 가게 목록이 주인공이다. 넓은 화면에서는 나머지를 옆에, 폰에서는 짧은 정보만 앞에 둔다. */
+.market { display: grid; grid-template: auto 1fr / 1fr 320px; gap: 40px 56px; align-items: start; padding: 40px 0 56px; }
+.market aside { grid-column: 2; }
+.market .list { grid-area: 1 / 1 / 3; }
+.extra { display: grid; gap: 40px; }
+.extra h2 { font-size: 1.25rem; }
+.extra .facts { margin-top: 12px; }
 .facts { margin: 0; }
 .facts div { grid-template-columns: 1fr; gap: 0; padding: 12px 0; }
 .facts div:first-child { border-top: 0; padding-top: 0; }
 .facts dt { font-weight: 400; font-size: 0.95rem; color: var(--soft); }
 .facts dd { font-weight: 700; color: var(--ink); }
+.facts dd a { padding: 9px 0; }
 .facts small { display: block; font-size: 0.95rem; font-weight: 400; color: var(--soft); }
 .as-of { margin-top: 8px; font-size: 0.95rem; color: var(--soft); }
 
 /* 시장 식당의 벽에 붙은 차림표. */
-.board { background: var(--peach); color: var(--on-orange); padding: 24px 28px 22px; margin-bottom: 48px; }
-.board h2 { font-size: 1.12rem; letter-spacing: 0; }
+.board { background: var(--peach); color: var(--on-orange); padding: 24px 28px 22px; }
 .board ul { list-style: none; margin: 10px 0 14px; padding: 0; }
-.board li { display: flex; align-items: baseline; gap: 12px; font-size: clamp(1.3rem, 1.1rem + 1vw, 1.75rem); font-weight: 800; line-height: 1.6; }
+.board li { display: flex; align-items: baseline; gap: 12px; font-size: 1.3rem; font-weight: 800; line-height: 1.6; }
 .board .dots { flex: 1; min-width: 20px; border-bottom: 3px dotted currentColor; opacity: 0.35; }
 .board .price { font-variant-numeric: tabular-nums; white-space: nowrap; }
 .board p { font-size: 0.95rem; }
@@ -45,8 +50,6 @@
 .local, .closed { display: inline-block; padding: 3px 8px; border: 1px solid var(--line); border-radius: 6px; font-size: 0.85rem; font-weight: 700; line-height: 1.3; color: var(--soft); white-space: nowrap; }
 .closed { border-color: currentColor; color: var(--ink); }
 
-.versus { margin-bottom: 48px; }
-.versus h2 { font-size: 1.6rem; }
 .versus h2 + p { color: var(--soft); margin-top: 6px; }
 .versus table { width: 100%; border-collapse: collapse; margin-top: 16px; }
 .versus th, .versus td { padding: 14px 0; border-top: 1px solid var(--line); vertical-align: top; }
@@ -113,8 +116,8 @@ footer p:last-child a { margin-right: 20px; }
 
 @media (max-width: 760px) {
   .gate .awning { margin-top: 0; }
-  .market { grid-template-columns: 1fr; gap: 32px; padding-top: 28px; }
-  .market aside { order: 0; }
+  .market { grid-template: none; gap: 32px; padding-top: 20px; }
+  .market aside, .market .list { grid-area: auto; }
   .facts div { grid-template-columns: 6.5em 1fr; gap: 12px; padding: 10px 0; }
   .facts dt { white-space: nowrap; }
   .board { margin-inline: -20px; padding-inline: 20px; }
