@@ -57,8 +57,8 @@
 
 .app { background: var(--surface); padding: 32px; }
 .app p { margin: 10px 0 20px; color: var(--soft); }
+.app .gets { display: flex; flex-wrap: wrap; gap: 12px; }
 .app .get { display: inline-block; padding: 14px 28px; border-radius: 12px; background: var(--orange); color: var(--on-orange); font-weight: 700; text-decoration: none; }
-.app .later { margin: 14px 0 0; }
 .near, .rest { padding: 48px 0; }
 .near > p { margin-top: 14px; }
 
